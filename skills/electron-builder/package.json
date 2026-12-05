@@ -1,0 +1,12 @@
+{
+  "name": "electron-builder",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Independent portable Electron development skill",
+  "scripts": {
+    "skill:check": "node tools/skill.cjs check",
+    "skill:status": "node tools/skill.cjs status",
+    "skill:install": "node tools/skill.cjs install",
+    "skill:version": "node tools/skill.cjs bump"
+  }
+}

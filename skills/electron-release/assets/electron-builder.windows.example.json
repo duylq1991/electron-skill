@@ -1,0 +1,9 @@
+{
+  "appId": "com.example.yourapp",
+  "productName": "Your App",
+  "artifactName": "Your-App-Setup-${version}-${arch}.${ext}",
+  "files": ["electron/**/*", "shared/**/*", "dist/**/*", "package.json"],
+  "win": { "target": [{ "target": "nsis", "arch": ["x64"] }] },
+  "nsis": { "oneClick": true, "perMachine": false, "deleteAppDataOnUninstall": false },
+  "publish": [{ "provider": "github", "owner": "YOUR_OWNER", "repo": "YOUR_APP-releases", "private": false }]
+}

@@ -1,0 +1,3 @@
+interface:
+  display_name: "Electron Builder"
+  short_description: "Phát triển Electron theo domain, contract, unit và roles"

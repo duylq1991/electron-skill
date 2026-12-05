@@ -1,0 +1,17 @@
+# Changelog
+
+## 3.0.0 — 2026-12-06
+
+Use independent Git source repos for installation and updates; remove ZIP distribution workflow and document clone/pull/push.
+
+## 2.0.0 — 2026-12-06
+
+Separate independent source, install and packaging; add detailed release roles, app layout, npm integration and local packaging examples.
+
+## 1.1.0 — 2026-12-05
+
+Portable host guidance, independent version and maintained release workflow.
+
+## 1.0.0 — 2026-12-05
+
+Initial private-source/public-release workflow, local builds, updater guidance and NSIS bundle verifier. Version assigned retrospectively to the initial unversioned skill.

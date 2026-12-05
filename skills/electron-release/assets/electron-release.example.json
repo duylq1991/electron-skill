@@ -1,0 +1,10 @@
+{
+  "sourceRepo": "YOUR_OWNER/YOUR_APP",
+  "releaseRepo": "YOUR_OWNER/YOUR_APP-releases",
+  "artifactsRoot": "../phat-hanh",
+  "targets": ["win-x64-nsis"],
+  "tagPrefix": "v",
+  "publishMode": "manual",
+  "appId": "com.example.yourapp",
+  "productName": "Your App"
+}

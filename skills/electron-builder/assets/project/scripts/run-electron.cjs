@@ -1,0 +1,10 @@
+const path = require('node:path');
+const { spawn } = require('node:child_process');
+const { electronPath } = require('./electron-path.cjs');
+const root = path.resolve(__dirname, '..');
+if (!require('node:fs').existsSync(path.join(root, 'dist/renderer/index.html'))) throw new Error('Run npm run build first.');
+const env = { ...process.env }; delete env.ELECTRON_RENDERER_URL; delete env.ELECTRON_RUN_AS_NODE;
+const child = spawn(electronPath(), [root], { cwd: root, env, stdio: 'inherit', windowsHide: true });
+child.on('error', error => { console.error(error); process.exitCode = 1; });
+child.on('exit', code => { process.exitCode = code || 0; });
+for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => child.kill());

@@ -1,0 +1,10 @@
+node_modules/
+backups/
+.repo-backups/
+__pycache__/
+*.pyc
+.skill-install.json
+.electron-skills.json
+.env
+.env.*
+!.env.example
