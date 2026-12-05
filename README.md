@@ -9,15 +9,35 @@ Bộ skill giúp AI phát triển và phát hành ứng dụng Electron. Dùng v
 
 ## Cài đặt
 
-Cần Git, Node.js 18+ và npm. Clone repo này, mở terminal tại thư mục repo rồi chọn skill cần cài:
+**1. Chuẩn bị:** Cài Git và Node.js 18 trở lên (kèm npm). Clone repo này về máy, rồi mở terminal tại thư mục `electron-skill` vừa clone.
+
+**2. Chọn công cụ đang dùng:** Các lệnh bên dưới cài cho Codex. Nếu dùng công cụ khác, thay `--target codex` theo bảng:
+
+| Công cụ | Tham số cài đặt |
+| --- | --- |
+| Codex | `--target codex` |
+| Claude Code | `--target claude` |
+| Antigravity | `--target antigravity` |
+
+**3. Cài skill cần dùng:** Chạy từng nhóm lệnh từ thư mục `electron-skill`. Có thể cài một hoặc cả hai skill.
+
+Cài **electron-builder** để phát triển ứng dụng:
 
 ```sh
-cd skills/electron-builder
-npm run skill:check
-npm run skill:install -- --target codex --apply
+npm --prefix skills/electron-builder run skill:check
+npm --prefix skills/electron-builder run skill:install -- --target codex --apply
 ```
 
-Để cài skill phát hành, dùng thư mục `skills/electron-release`. Thay `codex` bằng `claude` hoặc `antigravity` nếu dùng công cụ tương ứng. Không cần chạy `npm install` trong thư mục skill.
+Cài **electron-release** để đóng gói và phát hành:
+
+```sh
+npm --prefix skills/electron-release run skill:check
+npm --prefix skills/electron-release run skill:install -- --target codex --apply
+```
+
+Lệnh `skill:check` kiểm tra skill; chỉ chạy lệnh cài tiếp theo khi kiểm tra thành công. Không cần chạy `npm install`.
+
+**4. Bắt đầu dùng:** Mở dự án trong công cụ đã chọn và gọi skill theo ví dụ bên dưới. Nếu chưa thấy skill, mở một phiên làm việc mới.
 
 ## Sử dụng
 
