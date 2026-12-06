@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.2.0 — 2026-12-06
+
+Default to a persistent project self-signed Windows identity when official signing is unavailable; document key storage, trust verification and updater limits.
+
 ## 3.1.0 — 2026-12-06
 
 Add version-aware code-signing setup, publisher continuity, Windows signature verification and macOS signing acceptance with researched sources.

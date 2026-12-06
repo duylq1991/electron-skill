@@ -5,6 +5,7 @@ Skill giúp AI tích hợp cập nhật tự động, đóng gói và chuẩn b�
 ## Chức năng
 
 - Tích hợp hoặc sửa cơ chế kiểm tra, tải và cài bản cập nhật.
+- Khi chưa có chứng thư chính thức, tự ký bằng chứng thư riêng của dự án và ghi rõ trạng thái tin cậy.
 - Cấu hình ký số và xác minh chữ ký bộ cài Windows; hướng dẫn signing/notarization cho macOS.
 - Quản lý version ứng dụng, build trên máy và kiểm tra bộ cài trước khi phát hành.
 - Giữ source trong repo private; phân phối bộ cài qua repo GitHub public riêng.

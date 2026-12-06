@@ -4,11 +4,36 @@ Read this for signing setup, publisher changes, signed packaging or updater sign
 
 ## Discover the signing mode
 
-Inspect installed electron-builder/electron-updater versions, their schemas, existing signing hooks, target OS, expected publisher and the last installed release. Record one mode: `unsigned-test` (explicit internal test only), `signed-required`, or `unresolved`. If credentials or identity are missing for a signed release, finish configuration and report the blocker; do not downgrade the candidate to unsigned or claim it is ready to distribute.
+Inspect installed electron-builder/electron-updater versions, their schemas, existing signing hooks, target OS, expected publisher and the last installed release. Record one mode: `official-signed`, `self-signed`, `unsigned-test` (only when explicitly requested), or `unresolved`. Prefer the existing official identity. If no official identity is available, default to creating or reusing a project-specific self-signed code-signing identity and sign the build; do not silently produce unsigned output. If the task explicitly requires public CA trust, self-signing does not satisfy it: report that requirement as blocked while preparing the self-signed candidate separately.
 
-Choose an available identity mechanism with the user: an existing CA-issued code-signing identity in the Windows certificate store/hardware token, an approved cloud signing service, or a supported certificate file where export is permitted. A document-signing/HTTPS certificate is not automatically a code-signing certificate. Self-signed certificates are suitable only for controlled trust tests, not public publisher trust. Check service eligibility, supported countries, identity validation and current costs before recommending a purchase; do not assume Azure eligibility for a Vietnamese individual or company.
+Choose an available identity mechanism with the user: an existing CA-issued code-signing identity in the Windows certificate store/hardware token, an approved cloud signing service, or a supported certificate file where export is permitted. A document-signing/HTTPS certificate is not automatically a code-signing certificate. Self-signed certificates provide a signature but no public publisher trust; label every such handoff clearly. They can support internal distribution with managed trust, but ordinary recipient machines do not trust them automatically. Check service eligibility, supported countries, identity validation and current costs before recommending a purchase; do not assume Azure eligibility for a Vietnamese individual or company.
 
 Keep keys, PFX files, PINs, passwords and cloud credentials outside source, release maps, packaged resources and logs. Use the existing secure credential mechanism or session environment; never ask the user to paste secrets into chat. Do not export a hardware-backed key to simplify the workflow. Adding signing does not require Actions or a cross-repo PAT.
+
+## Windows fallback: self-sign when no official identity exists
+
+This is the default fallback for Windows packaging, not a request to buy a certificate or leave the artifact unsigned. Reuse the project's recorded self-signed certificate and private key across builds. Resolve the publisher from existing project identity; do not generate a new certificate every release or impersonate a CA-validated publisher. Record mode, subject, thumbprint, expiry and secure key location in project evidence, without credentials. If the key is missing or expired, plan identity rotation and test the older updater rather than replacing it silently.
+
+When no identity exists, create one in the current user's Personal certificate store using Windows PowerShell with the PKI module. Adapt the subject to the project before execution. This example creates a non-exportable local key; it does not install trust or sign any file by itself:
+
+```powershell
+$selfSignCert = New-SelfSignedCertificate -Type CodeSigningCert `
+  -Subject 'CN=Your App Local Signing' `
+  -FriendlyName 'Your App self-signed code signing' `
+  -CertStoreLocation 'Cert:\CurrentUser\My' `
+  -KeyAlgorithm RSA -KeyLength 3072 -HashAlgorithm SHA256 `
+  -KeyUsage DigitalSignature -KeyExportPolicy NonExportable `
+  -NotAfter (Get-Date).AddYears(2)
+$selfSignCert | Select-Object Subject, Thumbprint, NotAfter
+```
+
+Check for the recorded certificate before running creation; never rerun creation on each build. For a local store-backed build, select the exact thumbprint through the installed builder's supported certificate selector (v26: `win.signtoolOptions.certificateSha1`), set the actual publisher and keep signature validation enabled. Certificate selection uses a thumbprint even though the file signature should use SHA-256. Apply the same build ordering and final-byte integrity checks as official signing. If portability/backup is required, choose an exportable key at creation and export an encrypted PFX using a secure password prompt and `Export-PfxCertificate`; keep it outside source/artifacts with restricted access. A non-exportable key cannot later be backed up as a PFX.
+
+Export only the public certificate with `Export-Certificate` when a controlled test or managed deployment needs it. Do not automatically add it to Trusted Root/Trusted Publishers on the developer's or recipient's machine. Establish trust only within an explicitly authorized test profile or managed deployment, after independently checking the expected certificate thumbprint. Never distribute the private key/PFX to app users or disable Windows security/updater verification to make self-signing work.
+
+On an untrusted machine, Authenticode/SignTool may report an untrusted chain despite an embedded signature. Report that trust failure explicitly; do not count it as `signature verified` or treat all non-Valid results as expected. Check the embedded signer against the recorded identity and validate integrity; establish full signature validity on an authorized isolated profile with the certificate trusted. The verification command below remains a strict trusted-machine check. Test old-to-new updates under the recipient's actual trust policy: a self-signed installer is not guaranteed to pass electron-updater's signature checks on an ordinary machine.
+
+Handoff must say `self-signed`, expected signer/thumbprint, chain/trust result, timestamp result and update-test result. Public upload, if requested, does not confer trust. A later switch to an official certificate requires a separately tested identity transition.
 
 ## Windows: configure for the installed builder
 
@@ -57,7 +82,9 @@ Report `signed`, `signature verified`, `integrity verified`, and `update tested`
 
 ## macOS scope
 
-For direct distribution, configure Developer ID signing and Apple notarization using the installed builder's supported credential mechanism on macOS. Preserve hardened runtime and project-specific entitlements; do not substitute ad-hoc signing for a trusted distribution identity. Signing, notarization and stapling are separate evidence. Inspect the app with `codesign --verify --deep --strict --verbose=2 <app>` and `codesign -dv --verbose=4 <app>`, assess with `spctl --assess --type execute --verbose=4 <app>`, and validate a stapled ticket with `xcrun stapler validate <app-or-dmg>` as applicable. Test the actual distribution artifact and old-to-new update on macOS; Windows verification cannot establish these outcomes. Preserve the appropriate ZIP/DMG and platform metadata rather than applying the Windows three-file model.
+If no official Apple identity exists, use a project-specific local signing identity or ad-hoc signing only for a clearly labelled local/test candidate supported by the installed builder. Do not claim this supplies Developer ID trust, notarization or working macOS auto-update; these remain unresolved until tested with a suitable identity. Do not apply the Windows self-signed trust procedure to macOS.
+
+For trusted direct distribution, configure Developer ID signing and Apple notarization using the installed builder's supported credential mechanism on macOS. Preserve hardened runtime and project-specific entitlements; do not substitute ad-hoc signing for a trusted distribution identity. Signing, notarization and stapling are separate evidence. Inspect the app with `codesign --verify --deep --strict --verbose=2 <app>` and `codesign -dv --verbose=4 <app>`, assess with `spctl --assess --type execute --verbose=4 <app>`, and validate a stapled ticket with `xcrun stapler validate <app-or-dmg>` as applicable. Test the actual distribution artifact and old-to-new update on macOS; Windows verification cannot establish these outcomes. Preserve the appropriate ZIP/DMG and platform metadata rather than applying the Windows three-file model.
 
 ## Research and authority
 
@@ -68,3 +95,5 @@ Reviewed 2026-12-06. Recheck version-sensitive guidance before implementation:
 - [electron-builder v26 Windows configuration](https://www.electron.build/v26/docs/api/app-builder-lib.interface.windowsconfiguration/) and [v27 configuration changes](https://www.electron.build/docs/migration/v27-config-changes/): schema authority for the matching version.
 - [Electron signing](https://www.electronjs.org/docs/latest/tutorial/code-signing): platform and macOS signing/notarization overview. Its Windows EV-only/no-warning claims conflict with current Microsoft guidance; use Microsoft's Windows guidance below for those claims.
 - [Microsoft signing options](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/code-signing-options) and [SmartScreen reputation](https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation): OV/EV/cloud choices and the distinction between valid signatures and reputation. No fixed pricing or warning-removal guarantee is part of this skill.
+
+Self-signing commands: [New-SelfSignedCertificate](https://learn.microsoft.com/en-us/powershell/module/pki/new-selfsignedcertificate), [Export-PfxCertificate](https://learn.microsoft.com/en-us/powershell/module/pki/export-pfxcertificate), and [SignTool](https://learn.microsoft.com/en-us/windows/win32/seccrypto/signtool).

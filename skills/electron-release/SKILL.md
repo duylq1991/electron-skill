@@ -2,7 +2,7 @@
 name: electron-release
 description: "Prepare and distribute Electron updates using private source, local builds, a separate public GitHub Releases repo, and versioned artifact folders outside source. Use for updater integration, versioning, code signing, installer verification, manual upload guidance, or authorized draft/publish actions. Do not automatically introduce CI publishing or cross-repo tokens."
 metadata:
-  version: "3.1.0"
+  version: "3.2.0"
 ---
 
 # Electron Release
@@ -47,6 +47,8 @@ An end-to-end request may span the procedures. A package-only request ends with 
 5. Package version, generated metadata version, file hashes and intended tag must agree. `v1.0.3` and `1.0.3` are supported by the demonstrated updater; keep the chosen convention consistent and verify the provider in use. Title is display text, independent of updater version.
 6. Keep stable appId, product/executable naming, install mode and data location across upgrades unless a deliberate migration covers the change. Data stays outside install/output directories.
 7. Do not overwrite released binaries, retag versions, delete old releases or move Latest as incidental cleanup. For a code fix use a higher version. Explain any separately requested history/visibility change and its impact before acting.
+
+For Windows packaging, prefer the existing official signing identity; if none is available, create or reuse a project-specific self-signed identity following [signing.md](references/signing.md). Label self-signed output and its trust limitations explicitly. Do not silently fall back to unsigned or install certificate trust automatically.
 
 ## Verify and report
 
