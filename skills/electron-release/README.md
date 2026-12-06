@@ -5,6 +5,7 @@ Skill giúp AI tích hợp cập nhật tự động, đóng gói và chuẩn b�
 ## Chức năng
 
 - Tích hợp hoặc sửa cơ chế kiểm tra, tải và cài bản cập nhật.
+- Cấu hình ký số và xác minh chữ ký bộ cài Windows; hướng dẫn signing/notarization cho macOS.
 - Quản lý version ứng dụng, build trên máy và kiểm tra bộ cài trước khi phát hành.
 - Giữ source trong repo private; phân phối bộ cài qua repo GitHub public riêng.
 - Lưu file phát hành theo từng version ở thư mục ngoài source.
@@ -40,7 +41,7 @@ Quy trình phát hành: kiểm tra dự án → tăng version → build local �
 
 Với Windows NSIS, bộ phát hành gồm file cài `.exe`, file `.exe.blockmap` và `latest.yml` cùng phiên bản. Cần thử cập nhật trên app thật để kiểm tra ứng dụng mở được và dữ liệu được giữ lại.
 
-Tài liệu chi tiết: [cập nhật tự động](references/updater.md) · [đóng gói](references/package.md) · [phát hành](references/publish.md).
+Tài liệu chi tiết: [cập nhật tự động](references/updater.md) · [đóng gói](references/package.md) · [ký số](references/signing.md) · [phát hành](references/publish.md).
 
 ## Cập nhật và tùy chỉnh
 

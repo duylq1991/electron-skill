@@ -25,3 +25,5 @@ Learning sources, not copied executable instructions:
 - https://github.com/freepik-company/knowledge-agent/blob/main/.claude/skills/release/SKILL.md — prepare notes and draft-related actions before public promotion.
 
 Differences from generic one-repo/CI workflows are intentional. Do not import their instructions to push tags to start CI, automatically publish, or impose signed-tag conventions onto this user's manual two-repo workflow. Their code-signing or channel claims must be checked against official docs rather than repeated uncritically.
+
+Signing research (2026-12-06): see [signing.md](signing.md) for source comparison, version-specific configuration and separate signature acceptance. The three learning sources do not supply a complete Windows signing implementation. Microsoft guidance takes precedence over conflicting EV/SmartScreen claims in the Electron overview.

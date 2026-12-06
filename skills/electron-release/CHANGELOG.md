@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.1.0 — 2026-12-06
+
+Add version-aware code-signing setup, publisher continuity, Windows signature verification and macOS signing acceptance with researched sources.
+
 ## 3.0.0 — 2026-12-06
 
 Use independent Git source repos for installation and updates; remove ZIP distribution workflow and document clone/pull/push.

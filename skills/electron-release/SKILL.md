@@ -1,8 +1,8 @@
 ---
 name: electron-release
-description: "Prepare and distribute Electron updates using private source, local builds, a separate public GitHub Releases repo, and versioned artifact folders outside source. Use for updater integration, versioning, installer verification, manual upload guidance, or authorized draft/publish actions. Do not automatically introduce CI publishing or cross-repo tokens."
+description: "Prepare and distribute Electron updates using private source, local builds, a separate public GitHub Releases repo, and versioned artifact folders outside source. Use for updater integration, versioning, code signing, installer verification, manual upload guidance, or authorized draft/publish actions. Do not automatically introduce CI publishing or cross-repo tokens."
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 
 # Electron Release
@@ -28,6 +28,7 @@ If the project lacks a persisted release map, record the resolved fields in an a
 Select only the requested procedure:
 - New destination: [publish.md](references/publish.md), public repository setup.
 - Auto-update behavior or install/retry issues: [updater.md](references/updater.md).
+- Code signing, publisher identity or signature failures: [signing.md](references/signing.md).
 - New version or installer: [package.md](references/package.md).
 - Upload/draft/publish or release history: [publish.md](references/publish.md).
 

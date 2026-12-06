@@ -15,3 +15,5 @@ Pass/Fail từng acceptance với version, steps, expected/actual và evidence. 
 
 ## Giới hạn và bàn giao
 Không tự tăng/phát hành bản mới để hoàn thành bài test nếu chưa được giao. Không báo sửa updater của B thành công chỉ qua A → B. Chuyển finding có bằng chứng cho đúng owner và giữ lịch sử release để so sánh; không xoá bản cũ như bước QA.
+
+For signed candidates, use [signing.md](../references/signing.md): compare the verified signer to the expected identity and test acceptance by the old installed updater. Record SmartScreen behavior separately from signature validity.

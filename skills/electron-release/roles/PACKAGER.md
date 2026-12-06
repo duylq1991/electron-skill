@@ -11,3 +11,5 @@ Exact file paths, version/tag và source provenance, checksum/size/blockmap chec
 
 ## Giới hạn
 Không tự thay toolchain, tắt signing của sản phẩm hoặc xóa dữ liệu để build qua. Nếu hết đĩa, chỉ dọn build tạm đã xác minh thuộc task. Không tự upload/publish khi nhiệm vụ chỉ là package. Bàn giao thư mục và hướng dẫn ngắn cho Release Manager hoặc người dùng.
+
+For signing tasks, follow [signing.md](../references/signing.md), resolve the expected publisher and signing mode before build, and hand off signature evidence for the installer and packaged executable separately from bundle checksums.
