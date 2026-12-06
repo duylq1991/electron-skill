@@ -1,6 +1,6 @@
 # Code signing for local Electron releases
 
-Read this for signing setup, publisher changes, signed packaging or updater signature errors. Keep local builds, private source, public release assets and manual upload. Signing credentials are independent of GitHub upload authentication. This procedure configures an application's signing; this skill repository contains no certificate and cannot issue a trusted identity.
+Read this for signing setup, publisher changes, signed packaging or updater signature errors. Keep local builds, private source, release assets on the selected GitHub/Cloudflare destination and manual upload. Signing credentials are independent of GitHub upload authentication. This procedure configures an application's signing; this skill repository contains no certificate and cannot issue a trusted identity.
 
 ## Discover the signing mode
 

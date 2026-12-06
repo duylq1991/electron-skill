@@ -31,7 +31,7 @@ The `.exe` is a full installer for first install and updates; `.blockmap` helps 
 
 ## Verify before handing off
 
-Run the bundled verifier for the Windows three-file model. Match manifest version, each referenced filename, actual SHA-512 and size, and readable blockmap. Reject missing/extra stale files in the release directory. Separately inspect packaged contents and signing when applicable. Verify the built feed points to the intended release repo and contains no token. Use Git tracked-file checks to establish installers are absent from private source history; do not claim `.gitignore` retroactively removes existing tracked files.
+Run the bundled verifier for the Windows three-file model. Match manifest version, each referenced filename, actual SHA-512 and size, and readable blockmap. Reject missing/extra stale files in the release directory. Separately inspect packaged contents and signing when applicable. Verify the built feed points to the intended GitHub repo or Cloudflare Worker feed and contains no embedded infrastructure credential. Use Git tracked-file checks to establish installers are absent from private source history; do not claim `.gitignore` retroactively removes existing tracked files.
 
 Run appropriate desktop smoke/upgrade tests on disposable profiles. Do not install an older candidate over the user's current app without an intentional test plan. A successful compiler/packager does not establish IPC/preload/native module or migration correctness.
 

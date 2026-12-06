@@ -1,3 +1,3 @@
 interface:
   display_name: "Electron Release"
-  short_description: "Build local, kiểm tra và phát hành qua Releases public"
+  short_description: "Build local, kiểm tra và phát hành qua GitHub hoặc Cloudflare"

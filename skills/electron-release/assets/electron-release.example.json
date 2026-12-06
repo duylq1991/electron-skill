@@ -1,4 +1,6 @@
 {
+  "distribution": "free",
+  "provider": "github",
   "sourceRepo": "YOUR_OWNER/YOUR_APP",
   "releaseRepo": "YOUR_OWNER/YOUR_APP-releases",
   "artifactsRoot": "../phat-hanh",

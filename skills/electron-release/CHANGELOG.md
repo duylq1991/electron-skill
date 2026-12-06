@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.3.0 — 2026-12-06
+
+Route free software to GitHub Releases and paid software to Cloudflare R2/Worker with manifest-last publication.
+
 ## 3.2.0 — 2026-12-06
 
 Default to a persistent project self-signed Windows identity when official signing is unavailable; document key storage, trust verification and updater limits.

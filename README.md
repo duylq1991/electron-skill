@@ -5,7 +5,7 @@ Bộ skill giúp AI phát triển và phát hành ứng dụng Electron. Dùng v
 | Skill | Công dụng |
 | --- | --- |
 | [electron-builder](skills/electron-builder/README.md) | Tạo app, thiết kế kiến trúc, xây tính năng và kiểm tra ứng dụng. |
-| [electron-release](skills/electron-release/README.md) | Tích hợp cập nhật tự động, đóng gói và phát hành qua GitHub Releases. |
+| [electron-release](skills/electron-release/README.md) | Tích hợp cập nhật tự động, đóng gói và phát hành qua GitHub Releases (miễn phí) hoặc Cloudflare (trả phí). |
 
 ## Cài đặt
 

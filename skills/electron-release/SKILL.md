@@ -1,8 +1,8 @@
 ---
 name: electron-release
-description: "Prepare and distribute Electron updates using private source, local builds, a separate public GitHub Releases repo, and versioned artifact folders outside source. Use for updater integration, versioning, code signing, installer verification, manual upload guidance, or authorized draft/publish actions. Do not automatically introduce CI publishing or cross-repo tokens."
+description: "Prepare and distribute Electron updates using private source, local builds, GitHub Releases for free software or Cloudflare R2/Worker for paid software, and versioned artifact folders outside source. Use for updater integration, versioning, code signing, installer verification, manual upload guidance, or authorized draft/publish actions. Do not automatically introduce CI publishing or cross-repo tokens."
 metadata:
-  version: "3.2.0"
+  version: "3.3.0"
 ---
 
 # Electron Release
@@ -12,7 +12,8 @@ Maintain this personal distribution model:
 ```text
 Private source repo → build on local machine → sibling artifact folder/version
                                               ↓ human upload by default
-Public release repo → GitHub Releases assets → installed app auto-updater
+Free software: public release repo → GitHub Releases → installed app auto-updater
+Paid software: Cloudflare R2 → Worker update feed → installed app auto-updater
 ```
 
 Source development belongs to `electron-builder`; that companion is not required to use this skill. This skill includes updater, package and publish procedures, not new business features.
@@ -23,10 +24,12 @@ This is a portable Agent Skill for Codex, Antigravity and Claude Code. Use avail
 
 Read project instructions, Git/remotes, package.json and lockfile, builder configuration, updater implementation, identity/data paths and any `electron-release.json` before changing anything. Reuse existing configuration; never hardcode the Update Lab account, product name or machine paths into a new app.
 
-If the project lacks a persisted release map, record the resolved fields in an appropriate existing config or a small `electron-release.json`: `sourceRepo`, `releaseRepo`, `artifactsRoot`, `targets`, `tagPrefix`, `publishMode`, `buildCommand`, `checkCommands`, `appId`, `productName`. An example: `sourceRepo=owner/app`, `releaseRepo=owner/app-releases`, `artifactsRoot=../phat-hanh`, `targets=[win-x64-nsis]`, `tagPrefix=v`, `publishMode=manual`. These are configuration fields, not an invitation to overwrite existing project layout. Do not put credentials there. Builder/feed settings remain authoritative for runtime; avoid duplicating configurable values without checking consistency.
+Resolve product distribution from project/user context first: free software uses GitHub Releases; paid software uses Cloudflare R2 with a Worker feed. If unknown, ask before configuring a destination while continuing independent local preparation. Do not infer free software from source visibility, create a public release repo for a paid app, or silently migrate an existing feed. Read [cloudflare.md](references/cloudflare.md) for the paid route and migration acceptance.
+
+If the project lacks a persisted release map, record the resolved fields in an appropriate existing config or a small `electron-release.json`: `sourceRepo`, `distribution` (`free` or `paid`), `provider` (`github` or `cloudflare`), `releaseRepo` (GitHub only), `feedUrl` and `bucket` (Cloudflare only), `artifactsRoot`, `targets`, `tagPrefix`, `publishMode`, `buildCommand`, `checkCommands`, `appId`, `productName`. An example: `sourceRepo=owner/app`, `releaseRepo=owner/app-releases`, `artifactsRoot=../phat-hanh`, `targets=[win-x64-nsis]`, `tagPrefix=v`, `publishMode=manual`. These are configuration fields, not an invitation to overwrite existing project layout. Do not put credentials there. Builder/feed settings remain authoritative for runtime; avoid duplicating configurable values without checking consistency.
 
 Select only the requested procedure:
-- New destination: [publish.md](references/publish.md), public repository setup.
+- New destination: [publish.md](references/publish.md), destination routing and public repository setup for free software.
 - Auto-update behavior or install/retry issues: [updater.md](references/updater.md).
 - Code signing, publisher identity or signature failures: [signing.md](references/signing.md).
 - New version or installer: [package.md](references/package.md).
@@ -40,10 +43,10 @@ An end-to-end request may span the procedures. A package-only request ends with 
 
 ## Invariants
 
-1. Source repo is private; release repo is public. A single GitHub repo cannot provide private source with public Releases. Verify existing visibility; do not silently change it.
+1. Keep source private in this distribution model. For free software, the GitHub release repo is public; paid software uses Cloudflare R2/Worker instead of a public release repo. A single GitHub repo cannot provide private source with public Releases. Verify existing visibility; do not silently change it.
 2. Build locally. Store complete release assets outside the source repository under a version folder. Exclude build output from Git and packaged app contents. Public repo main may contain README/license; installers belong in Releases assets, not Git history.
-3. Default release operation is manual browser upload by the user. Do not add GitHub Actions, automatic cross-repo copying, or require a PAT/Actions Secret. Local authenticated GitHub tooling may be used when upload/publish is explicitly requested; keep credentials out of app/source/config/output.
-4. For the Windows NSIS path, upload the matching installer `.exe`, `.exe.blockmap` and generated `latest.yml` together. Other OS/arch targets need their own metadata/assets; do not assume three files cover all platforms.
+3. Default release operation is manual browser upload by the user. Do not add GitHub Actions, automatic cross-repo copying, or require a PAT/Actions Secret. Local authenticated tooling for the selected provider may be used when upload/publish is explicitly requested; keep credentials out of app/source/config/output.
+4. For the Windows NSIS path, prepare the matching installer `.exe`, `.exe.blockmap` and generated `latest.yml`. GitHub attaches these to one release; Cloudflare uploads versioned binaries first and replaces the root manifest last, as the publication step. Other OS/arch targets need their own metadata/assets; do not assume three files cover all platforms.
 5. Package version, generated metadata version, file hashes and intended tag must agree. `v1.0.3` and `1.0.3` are supported by the demonstrated updater; keep the chosen convention consistent and verify the provider in use. Title is display text, independent of updater version.
 6. Keep stable appId, product/executable naming, install mode and data location across upgrades unless a deliberate migration covers the change. Data stays outside install/output directories.
 7. Do not overwrite released binaries, retag versions, delete old releases or move Latest as incidental cleanup. For a code fix use a higher version. Explain any separately requested history/visibility change and its impact before acting.

@@ -1,4 +1,6 @@
-# Public repository and release operations
+# Release destination and publication
+
+Route free software to GitHub Releases (below); route paid software to [Cloudflare R2/Worker](cloudflare.md). Determine this from project/user context before destination setup. The GitHub-specific commands, tags, drafts and Latest rules below apply only to the free route.
 
 ## Destination setup
 
