@@ -8,7 +8,7 @@ Take the user's explicit version/tag/title when supplied. Otherwise propose or c
 
 Tag convention lives in release configuration; never retag an already published asset just for cosmetics. Mixing v/no-v can affect old-blockmap URLs in some updater versions even when detection works; verify differential behavior and accept a full-download fallback rather than claiming all providers behave identically.
 
-For signed releases, follow [signing.md](signing.md) before building and verify signatures before handoff. Record official-signed, self-signed, explicitly requested unsigned-test or unresolved mode; do not silently treat missing credentials as permission for unsigned output.
+For signed releases, follow [signing.md](signing.md) before building and verify signatures before handoff. Record official-signed, explicitly requested unsigned-test or unresolved mode; do not silently treat missing credentials as permission for unsigned output.
 
 ## Build and stage outside source
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.3.1 — 2026-12-07
+
+Remove automatic certificate creation fallback; require an official identity for signed releases
+
 ## 3.3.0 — 2026-12-06
 
 Route free software to GitHub Releases and paid software to Cloudflare R2/Worker with manifest-last publication.
