@@ -1,0 +1,9 @@
+# Verification by layer
+
+Before reading implementation derive expected results from requirements. Cover success, denial, invalid input, boundaries, concurrency, persistence, recovery, UI and regressions where applicable. For TDD capture the intended assertion failing before implementation, then passing on the delivered revision. Setup failures prove nothing about behavior.
+
+- Unit checks isolate rules with independent assertions. For business samples follow [fixture rules](no-hardcode.md).
+- DB-DEV runs [isolated setup](architecture.md) with test/fixtures/common and per-unit SQL. TESTER checks every write and rejected action independently using direct SQL against stored rows, counts, uniqueness, unchanged values and rollback. For other stores inspect the actual persisted format independently.
+- Integration exercises real services and repositories. Vary fixture size (0, 3, 17, 250), insertion order, duplicate names, leading zeros, Unicode, permissions and errors without source changes. Include tester-selected values unknown to DEV. Record random seed and respect domain constraints. For nearest scheduled time insert later rows first and include cancelled and completed rows.
+- Electron E2E verifies actual rendering, keyboard interaction, late responses, cancellation, reload and restart. Capture results with build, profile and fixture identifiers. Test packaged behavior separately where affected.
+- Agree critical mutations per requirement before implementation. On disposable copies invert sorting or filters, omit ID, permission, expiry or revision checks, disable rollback or ignore cancellation as relevant. Start green, change one behavior, require the expected assertion to fail, discard the copy and confirm green. Record each mutation and detecting case. A survivor, timeout or compile error cannot pass. Require every critical mutation killed regardless of overall score.

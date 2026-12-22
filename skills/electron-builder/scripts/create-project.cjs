@@ -16,6 +16,9 @@ fs.cpSync(path.join(skill, 'assets/project'), destination, { recursive: true });
 fs.cpSync(path.join(skill, 'roles'), path.join(destination, 'roles'), { recursive: true });
 fs.mkdirSync(path.join(destination, 'docs'), { recursive: true });
 fs.copyFileSync(path.join(skill, 'assets/unit-template.md'), path.join(destination, 'docs/unit-template.md'));
+for (const name of ['acceptance', 'testing', 'no-hardcode', 'architecture']) {
+  fs.copyFileSync(path.join(skill, 'references', name + '.md'), path.join(destination, 'docs', name + '.md'));
+}
 const pkg = JSON.parse(fs.readFileSync(path.join(destination, 'package.json'), 'utf8'));
 pkg.name = args['--name']; pkg.productName = args['--product'];
 fs.writeFileSync(path.join(destination, 'package.json'), JSON.stringify(pkg, null, 2) + '\n');

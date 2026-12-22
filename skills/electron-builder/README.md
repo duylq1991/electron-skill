@@ -79,3 +79,7 @@ npm run skill:install -- --target codex --apply
 ```
 
 Để tùy chỉnh, sửa [SKILL.md](SKILL.md), tài liệu trong `references/` hoặc mẫu trong `assets/`, rồi kiểm tra và cài lại. Xem [hướng dẫn bảo trì](references/maintenance.md) để quản lý version của skill.
+
+## v4.0.0
+
+Xem [nghiệm thu theo đơn vị](references/acceptance.md), [kiểm thử nhiều tầng](references/testing.md) và [kiểm tra hardcode](references/no-hardcode.md). Dự án tạo mới có sáu lệnh kiểm chứng trong [mẫu ứng dụng](assets/project/README.md). Dự án hiện hữu cần tích hợp theo hợp đồng và công cụ riêng.

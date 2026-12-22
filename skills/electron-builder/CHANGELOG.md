@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.0.0 — 2026-12-22
+
+Separate implementation and acceptance, seed SQLite fixtures, and add integration, mutation, Electron E2E and evidence audits to generated projects.
+
 ## 3.1.0 — 2026-12-22
 
 Bổ sung BA, 7 luồng tiếp nhận, 6 mẫu đặc tả và bộ định tuyến Python có kiểm thử trong skill:check.

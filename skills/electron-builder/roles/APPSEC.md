@@ -17,3 +17,6 @@ Finding có vị trí, đường tái hiện, tác động, mức ưu tiên hợ
 
 ## Giới hạn và bàn giao
 Không tự tạo tài khoản/quyền/token, tải dữ liệu nhạy cảm ra ngoài hoặc chạy kiểm thử phá hoại. Không bắt người dùng phê duyệt lại việc đã được cho phép trong phiên. Bàn giao finding theo domain owner; không tự nhận toàn sản phẩm “an toàn” sau một review hẹp.
+
+## Kiểm chứng đơn vị
+Kiểm tra phiên, quyền tại Main, cách ly profile và log. Kiểm tra cả gói phát hành và tài nguyên giải nén để loại seed, adapter thử và đường bật debug.

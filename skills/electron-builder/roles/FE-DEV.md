@@ -17,3 +17,6 @@ Luồng đọc/ghi/refetch hoạt động, validation và thông báo tiếng Vi
 
 ## Giới hạn và bàn giao
 Không tự thêm schema/permission/channel để lấp thiếu contract. Báo API thiếu, trình bày luồng bị chặn và phương án nhỏ nhất. Bàn giao các màn hình/state đã kiểm tra, luồng chưa có backend và ảnh/log khi cần; không coi mockup đẹp là chức năng hoàn tất.
+
+## Kiểm chứng đơn vị
+Đọc qua gateway thật. Không nhúng bản ghi mẫu hoặc tự điền dữ liệu khi rỗng hay lỗi. Kiểm tra khi đổi seed và tải lại. Bàn giao cho PA, không tự nghiệm thu hoặc đổi tiêu chí.

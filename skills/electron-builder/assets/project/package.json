@@ -10,6 +10,12 @@
     "preload:build": "node scripts/build-preload.cjs",
     "check": "node scripts/check.cjs",
     "test": "node --test test/*.test.cjs",
+    "test:db": "node --test test/db.test.cjs",
+    "test:integration": "node --test test/notes.test.cjs",
+    "test:e2e": "node test/e2e.cjs",
+    "test:mutation": "node test/mutation.cjs",
+    "audit:hardcode": "node scripts/audit-hardcode.cjs",
+    "audit:acceptance": "node scripts/audit-acceptance.cjs",
     "build": "npm run preload:build && vite build",
     "preview": "node scripts/run-electron.cjs"
   },

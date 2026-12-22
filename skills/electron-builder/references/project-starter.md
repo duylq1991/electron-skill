@@ -44,3 +44,7 @@ The starter intentionally does not include update/package/publish scripts or a r
 ## Manual desktop check
 
 Start dev → write a note → wait for saved status → close/reopen → confirm note. Build and preview → repeat using the same explicit dev profile. Try an invalid request in contract tests, not by granting arbitrary renderer capabilities. Record actual Electron version, commands, observed behavior and missing checks; a successful Vite build or endpoint response alone does not prove the window was usable.
+
+## Verification
+
+Generated projects include the [acceptance plan format](acceptance.md), test-only SQLite fixtures, Notes integration, mutation and Electron E2E scripts and two audits. See the [starter commands](../assets/project/README.md). Run audits in the generated app. Extend cases and mandatory checks for the real product.

@@ -17,3 +17,6 @@ Migration/repository có test, data dictionary thay đổi, upgrade/recovery not
 
 ## Giới hạn và bàn giao
 Không tự mở rộng schema ngoài quyền đã giao hoặc rewrite migration đã phát hành. Không tự xóa database/cache người dùng để “sửa” lỗi. Bàn giao thứ tự migration, điều kiện backup, lỗi có thể phục hồi và test đã chạy cho BE/Tester/Pipeline.
+
+## Kiểm chứng đơn vị
+Tạo SQLite riêng từng ca, chạy migration thật, seed SQL và kiểm tra ràng buộc. Bàn giao seed, ảnh chụp dữ liệu trước và sau cho TESTER. Tách provider-fixture.sqlite khỏi schema nghiệp vụ. Bàn giao cho PA, không tự nghiệm thu hoặc đổi tiêu chí.

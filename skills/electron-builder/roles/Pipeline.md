@@ -17,3 +17,6 @@ Lệnh chạy đúng shell, dependency/toolchain rõ, log kết quả, cấu tr�
 
 ## Giới hạn và bàn giao
 Không tự thay toolchain, tắt signing hoặc Windows security để làm build qua. Chứng minh dev/build không đồng nghĩa installer/update pass. Bàn giao identity, command, commit, profile và rủi ro cho người thực hiện release; đọc skill release nếu có, hoặc quy trình tương đương trong dự án.
+
+## Kiểm chứng đơn vị
+Ghi phiên bản, lệnh, mã thoát và log cho build, hồi quy, test:db, test:integration, test:e2e, test:mutation, audit:hardcode và audit:acceptance khi áp dụng. Báo thiếu lệnh hoặc bằng chứng. units:check chỉ kiểm tra cấu trúc.

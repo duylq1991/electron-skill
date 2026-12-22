@@ -2,7 +2,7 @@
 name: electron-builder
 description: "Develop or extend Electron business apps using domain boundaries, explicit IPC and preload contracts, domain bridges, role-based delivery, and verifiable implementation units. Use for Electron product ideas, brief or full specs, UI prototypes, inherited apps, governed units, fixes, app setup, architecture, features, refactoring, and private source repository setup. For updater integration, packaging, or GitHub Releases, use electron-release. This skill is distinct from the electron-builder npm package."
 metadata:
-  version: "3.1.0"
+  version: "4.0.0"
 ---
 
 # Electron Builder
@@ -56,3 +56,7 @@ For a unit manifest, `python scripts/check-units.py MANIFEST.json` checks IDs, d
 Report the implemented behavior, affected units/contracts/migrations, checks with actual outcomes, and material limitations. Keep unverified desktop/UAT cases explicit. For multi-unit work update the existing manifest/evidence source; generated prompts are regenerated through their owner tooling.
 
 When development is ready for distribution, hand off the source root/repo, package version and scripts, stable appId/product identity, platform targets, migration/data paths, test results and unresolved release risks to `electron-release`. Do not run packaging or publish merely because development finished.
+
+## Unit verification and acceptance
+
+For implementation units follow [acceptance](references/acceptance.md) before coding and before closing. PA maps requirements, TESTER defines independent expectations first, DB-DEV seeds isolated SQLite, then DEV implements. TESTER verifies the handed-off revision using [layered tests](references/testing.md). APPSEC and DESIGNER inspect affected boundaries and runtime UI. Pipeline runs regression and [hardcode checks](references/no-hardcode.md). PA decides against evidence per requirement. Never count SELF_REVIEW as INDEPENDENT_REVIEW or close with a missing mandatory check. Apply relevant checks to fixes without requiring a new manifest.

@@ -20,3 +20,11 @@ Given/When/Then success and meaningful negative cases; fixtures, expected result
 
 ## Handoff
 Actual files/contracts/data changed; checks and outcomes; unverified cases; blockers/decisions; source commit. No fabricated review, test pass, UAT or publication state.
+
+## Verification record
+Unit ID, revision, implementers, reviewer, SELF_REVIEW or INDEPENDENT_REVIEW, PA decision and remaining blockers. Record all eight delivery roles and BA if involved. Explain every N/A.
+
+| Requirement ID | Source and expected behavior | Case and SQL seed | Actual and evidence | Verdict |
+|---|---|---|---|---|
+
+List mandatory layers and critical mutations before coding. Record each outcome, commands, logs, independent storage checks, UI captures, reviewer and rerun revision. Keep previous failures traceable.

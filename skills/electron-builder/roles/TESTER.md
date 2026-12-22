@@ -1,7 +1,7 @@
 # TESTER — Verification / Acceptance
 
 ## Mục tiêu và đầu vào
-Chứng minh kết quả quan sát được theo mục tiêu unit. Đọc acceptance, fixture, contract, thay đổi code và giới hạn môi trường; không chỉ chạy “npm test” rồi đóng việc.
+Chứng minh kết quả quan sát được theo mục tiêu unit. Đọc acceptance, fixture, contract và giới hạn môi trường; không chỉ chạy “npm test” rồi đóng việc.
 
 ## Phạm vi
 Chọn test theo rủi ro: service/contract, permission denial, transaction/migration, renderer interaction, Electron dev và packaged runtime, giữ dữ liệu và UAT. Dùng profile/database riêng, không tác động dữ liệu đang dùng.
@@ -17,3 +17,6 @@ Pass/Fail theo từng acceptance, lệnh và kết quả thực, bước tái hi
 
 ## Giới hạn và bàn giao
 Không tự sửa expectation để test xanh, xóa dữ liệu, tăng version hoặc publish để tạo evidence ngoài scope. Khi không chạy được UI/native test, báo unverified và lý do. Bàn giao cho PA kết quả so với yêu cầu gốc; không tự giả sign-off của người dùng hay reviewer độc lập.
+
+## Kiểm chứng đơn vị
+Chốt kỳ vọng từ đặc tả trước khi xem code. Đổi seed SQLite, kiểm tra ghi bằng SQL riêng, ghi từng mutation trọng yếu và assertion phát hiện lỗi. Không sửa code nghiệp vụ. Ghi SELF_REVIEW nếu tự kiểm tra, chỉ ghi INDEPENDENT_REVIEW khi người kiểm tra độc lập với tác giả.

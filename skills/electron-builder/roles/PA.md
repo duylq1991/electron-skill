@@ -20,3 +20,6 @@ Phương án hoặc quyết định kiến trúc đủ rõ, unit/refinement đư
 
 ## Quyền quyết định và bàn giao
 Tự quyết lựa chọn triển khai thông thường trong scope đã giao. Chỉ yêu cầu quyết định khi thay đổi nghiệp vụ, frozen contract hoặc dữ liệu/rủi ro vượt quyền hiện có. Nhận kết quả Tester, đối chiếu mục tiêu rồi chốt; không tự nhận người dùng đã UAT hay role khác đã review. Roles không tự cấp quyền spawn agent, tạo chat hoặc publish.
+
+## Kiểm chứng đơn vị
+Chốt ma trận yêu cầu và kiểm tra bắt buộc trước khi giao việc. Đối chiếu từng bằng chứng cùng phiên bản, lý do N/A và người thực hiện. Chỉ PA kết luận Đạt khi đủ điều kiện.

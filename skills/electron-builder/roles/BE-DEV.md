@@ -17,3 +17,6 @@ Code trong scope, contract/wiring liên quan, test hợp lý, log không chứa 
 
 ## Giới hạn và bàn giao
 Không tự đổi schema hoặc frozen contract ngoài unit. Nếu thay đổi được user/phạm vi hiện tại cho phép thì ghi evidence và tiếp tục, không hỏi lại máy móc. Bàn giao API/error/data effects và test evidence cho FE/DB/Tester; nêu rõ phần chỉ chạy test double và phần đã chạy desktop.
+
+## Kiểm chứng đơn vị
+Dùng service và repository thật. Cấm trả dữ liệu mẫu, tự gán quyền theo vị trí hoặc bật provider giả theo chế độ dev. Bàn giao cho PA, không tự nghiệm thu hoặc đổi tiêu chí.

@@ -44,3 +44,9 @@ When a scoped unit lacks an essential field/permission/schema decision, document
 ## Handoff
 
 Return completed/remaining unit IDs, actual behavior, contract/data changes, checks and limitations. Distinguish generated, reviewed, tested and accepted states. For an inherited product explicitly state which legacy compatibility paths were exercised. Publishing is not implied by marking a development unit done.
+
+## Decision rights
+
+BA supplies rules and examples. PA freezes the testable scope and owns the final decision. BE-DEV, FE-DEV and DB-DEV deliver implementation and diagnostics. TESTER records a verdict per requirement. APPSEC owns the security assessment, DESIGNER the UI assessment and Pipeline build integrity. A developer cannot independently approve their own work or relax criteria after failure.
+
+When authorized and available, separate implementation and verification agents, in waves if useful. Give TESTER the requirements first and the implementation revision after test design. A separate human reviewer can perform the independent check. Record actual identities and limits per [acceptance](acceptance.md).

@@ -17,3 +17,6 @@ Screen/state specification, component ownership, token/recipe cần dùng, accep
 
 ## Giới hạn và bàn giao
 Không tự thay bộ nhận diện, component library hoặc quyền người dùng ngoài yêu cầu. Handoff cho FE gồm interaction, state và tiêu chí đạt; ảnh prototype không được báo là Electron đã chạy. Không biến góp ý phong cách thành lỗi chức năng nếu không có căn cứ.
+
+## Kiểm chứng đơn vị
+Chụp Electron chạy với dữ liệu từ SQLite thử. Kiểm tra Tab, Enter, Esc, focus, loading, rỗng, lỗi, tiếng Việt, tràn chữ theo DPI và trạng thái sau hủy hoặc quay lại.

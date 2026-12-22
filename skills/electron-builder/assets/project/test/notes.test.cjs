@@ -11,7 +11,10 @@ test('notes persist and concurrent saves preserve the last accepted edit', async
   try {
     const notes = createNotesService(createNotesRepository(directory));
     assert.equal(await notes.read(), '');
-    await Promise.all([notes.save('first'), notes.save('Ghi chú tiếng Việt')]);
+    const edits = require('./seed.cjs')(directory);
+    await Promise.all(edits.map(text => notes.save(text)));
+    const stored = JSON.parse(await fs.readFile(path.join(directory, 'notes.json'), 'utf8'));
+    assert.equal(stored.text, 'Ghi chú tiếng Việt', 'last accepted edit must persist');
     assert.equal(await createNotesService(createNotesRepository(directory)).read(), 'Ghi chú tiếng Việt');
     assert.throws(() => notes.save({ text: 'invalid' }), /Ghi chú/);
     assert.equal(await notes.read(), 'Ghi chú tiếng Việt');

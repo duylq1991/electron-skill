@@ -62,3 +62,9 @@ Official references (verify for the versions actually in use):
 - https://www.electronjs.org/docs/latest/tutorial/ipc
 - https://www.electronjs.org/docs/latest/tutorial/security
 - https://www.electronjs.org/docs/latest/tutorial/context-isolation
+
+## SQLite fixture isolation
+
+Resolve distinct production, development and per-case test directories before opening files. Reject missing test roots and overlap with installed or developer profiles. Seed development only explicitly. In a fresh test directory run the real migrations for SQLite apps, enable foreign keys, commit common and case SQL, check foreign_key_check and integrity_check, snapshot before and after, close connections and remove only owned temporary files. Preserve the real storage contract of non-SQLite apps. Their sample inputs still come from a separate seeded SQLite database.
+
+Keep external simulations in test-only provider-fixture.sqlite with its own schema keyed by scenario and call order. Store accounts, external IDs as text, permissions, response pages, cursors, faults and redacted calls there. Inject a querying adapter only at the external provider interface from the test harness. Keep UI → gateway → preload → IPC → Main → services → repository real. Never add fixture tables to production migrations or persist transient sessions, selections or secrets just for tests.
