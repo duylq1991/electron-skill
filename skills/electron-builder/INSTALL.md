@@ -2,7 +2,7 @@
 
 Clone repo chung, rồi mở terminal tại `skills/electron-builder`.
 
-Cần Git, Node.js 18+ và npm. Không cần chạy `npm install` trong thư mục skill.
+Cần Git, Node.js 18+, npm và Python 3.9+ (định tuyến và kiểm thử, chỉ dùng thư viện chuẩn). Không cần chạy `npm install` trong thư mục skill.
 
 ```sh
 npm run skill:check

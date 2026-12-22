@@ -4,6 +4,27 @@ Skill giúp AI tạo và phát triển ứng dụng Electron: thiết kế kiế
 
 Đây là skill hướng dẫn AI, khác với thư viện npm cùng tên.
 
+## Phân loại tự động
+
+Agent đọc yêu cầu tự nhiên và chuyển dữ kiện thành tham số. Python chọn một trong bảy luồng theo [quy tắc định tuyến](references/intake-and-routing.md). [BA](roles/BA.md) phụ trách phân tích nghiệp vụ.
+
+| Luồng | Điểm vào | Ví dụ tham số |
+|---|---|---|
+| [01](workflows/01-idea.md) | Ý tưởng | --spec idea |
+| [02](workflows/02-brief-spec.md) | Đặc tả ngắn | --spec brief |
+| [03](workflows/03-full-spec.md) | Đặc tả đầy đủ | --spec full |
+| [04](workflows/04-ui-first.md) | Thiết kế | --ui |
+| [05](workflows/05-inheritance.md) | Tiếp quản hoặc kế thừa | --source --takeover hoặc --source --reuse |
+| [06](workflows/06-feature.md) | Tính năng mới | --source --feature |
+| [07](workflows/07-unit-and-fix.md) | Unit hoặc sửa nhỏ | --unit INV-024 --manifest units.json hoặc --small |
+
+Thử từ thư mục skill bằng lệnh sau.
+
+```sh
+python scripts/route.py --goal plan --spec brief
+python -B scripts/test_route.py
+```
+
 ## Chức năng
 
 - Tạo dự án mẫu Electron + Vite + React, có tính năng ghi chú và lưu dữ liệu.
@@ -13,7 +34,7 @@ Skill giúp AI tạo và phát triển ứng dụng Electron: thiết kế kiế
 
 ## Cài đặt
 
-Cần Git, Node.js 18+ và npm. Clone repo chung rồi mở terminal tại thư mục `skills/electron-builder`:
+Cần Git, Node.js 18+, npm và Python 3.9+ (định tuyến và kiểm thử, chỉ dùng thư viện chuẩn). Clone repo chung rồi mở terminal tại thư mục `skills/electron-builder`:
 
 ```sh
 npm run skill:check

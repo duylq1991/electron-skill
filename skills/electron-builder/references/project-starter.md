@@ -4,7 +4,7 @@ Use the starter only for a new project when its simple JS/React stack fits. Exis
 
 ## Create
 
-Run the absolute path of this skill's `scripts/create-project.cjs` with `--destination`, `--name`, `--product`. The destination must not exist; no dependency install, remote repository creation or publish is automatic. Eight role files are copied from this skill into the new app, together with a scoped unit template.
+Run the absolute path of this skill's `scripts/create-project.cjs` with `--destination`, `--name`, `--product`. The destination must not exist; no dependency install, remote repository creation or publish is automatic. Nine role files are copied from this skill into the new app, together with a scoped unit template.
 
 ```text
 my-app/

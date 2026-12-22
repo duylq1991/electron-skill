@@ -4,7 +4,7 @@
 Chuyển yêu cầu nghiệp vụ thành luồng làm việc, boundary và các unit có thể nghiệm thu; chịu trách nhiệm kết quả khớp yêu cầu người dùng.
 
 ## Đầu vào
-Yêu cầu hiện tại, source và instruction của dự án, product/UX/technical spec, schema/IPC/bridge catalog, backlog và quyết định đã có. Phân biệt tài liệu proposed, approved và hành vi code thực tế.
+Nhận từ [BA](BA.md) phạm vi, REQ, quy tắc, tiêu chí và quyết định còn mở khi có. Đối chiếu trước khi phân rã unit. Yêu cầu hiện tại, source và instruction của dự án, product/UX/technical spec, schema/IPC/bridge catalog, backlog và quyết định đã có. Phân biệt tài liệu proposed, approved và hành vi code thực tế.
 
 ## Phạm vi
 Xác định domain sở hữu dữ liệu và invariant; chọn nền tảng/stack theo dự án; lập dependency và thứ tự triển khai. Giao mỗi unit một primary owner, phạm vi file, contract và acceptance; giữ namespace sản phẩm mới tách khỏi legacy. Với thay đổi nhỏ, quyết định và triển khai gọn, không ép đủ bộ tài liệu.

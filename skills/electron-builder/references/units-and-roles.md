@@ -27,6 +27,7 @@ Split by demonstrable workflow or change boundary, not arbitrary file counts. Sm
 
 | Responsibility | Owns |
 |---|---|
+| BA | Requirements, business rules, scope proposals and acceptance examples |
 | PA / Architect | Scope, boundaries, sequencing, trade-offs and acceptance against user intent |
 | BE | Main process, services, IPC authorization, OS integration |
 | FE | Feature UI, named gateways, screen states and usability |

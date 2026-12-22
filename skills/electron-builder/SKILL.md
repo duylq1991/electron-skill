@@ -1,8 +1,8 @@
 ---
 name: electron-builder
-description: "Develop or extend Electron business apps using domain boundaries, explicit IPC and preload contracts, domain bridges, role-based delivery, and verifiable implementation units. Use for app setup, architecture, features, refactoring, and private source repository setup. For updater integration, packaging, or GitHub Releases, use electron-release. This skill is distinct from the electron-builder npm package."
+description: "Develop or extend Electron business apps using domain boundaries, explicit IPC and preload contracts, domain bridges, role-based delivery, and verifiable implementation units. Use for Electron product ideas, brief or full specs, UI prototypes, inherited apps, governed units, fixes, app setup, architecture, features, refactoring, and private source repository setup. For updater integration, packaging, or GitHub Releases, use electron-release. This skill is distinct from the electron-builder npm package."
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 
 # Electron Builder
@@ -21,6 +21,12 @@ For a new app, establish the business workflows, target OS, persistence/offline 
 
 If source hosting is requested, inspect whether the intended repository exists before creating it. Create a **private** source repository and verify visibility. Keep database files, credentials, dependency folders, generated installers and release output out of tracked source. New GitHub setup does not imply permission to publish binaries. Do not change an existing repo's visibility or remote to make it fit this workflow.
 
+## Route the request before planning
+
+For every product or app development task, follow [intake and routing](references/intake-and-routing.md). Infer evidence from the request and relevant artifacts yourself. Run Python 3.9+ [route.py](scripts/route.py) by absolute path with those flags. Never ask the user to select a route. Skip routing for skill maintenance, installation, standalone repository administration or release-only handoff.
+
+Read the returned workflow, its selected branch and supplements only as applicable. Respect stop_after throughout. For analysis deliver findings or requested specs. For plan add sequencing and acceptance without implementation. For implementation continue through the common steps below, using the starter only when appropriate. For 01–06 use [PA](roles/PA.md), [architecture](references/architecture.md) and [unit guidance](references/units-and-roles.md) as needed. Reclassify if the evidence changes. No automatic approvals or mandatory documents.
+
 ## Choose the work size
 
 For a new app, read [project-starter.md](references/project-starter.md). The optional starter in `assets/project` has real `dev`, `preload:build`, `check`, `test`, `build`, `preview` commands; use [create-project.cjs](scripts/create-project.cjs) only for an absent destination. It copies role files and a unit template, but does not install dependencies, create remotes or add release behavior. For an existing app preserve its actual commands/layout. The npm scripts in this skill's own package.json are `skill:*` maintenance commands, not app development commands.
@@ -37,9 +43,9 @@ Trace UI → named preload method → registered IPC → main-side validation/au
 
 For each changed contract, synchronize the registry, input/output schemas, main handler, preload API, renderer consumer and relevant contract tests. Avoid generic `invoke(channel, payload)` exposure. Distinguish the Electron `contextBridge` boundary from application-level domain bridges.
 
-Treat delivery roles as responsibilities, not automatic agent spawning: PA/Architect, BE, FE, DB, Designer, Tester, AppSec and Pipeline as needed. One agent may perform multiple roles. Follow current user/tool rules for delegation; never report an independent review that did not happen.
+Treat delivery roles as responsibilities, not automatic agent spawning: BA, PA/Architect, BE, FE, DB, Designer, Tester, AppSec and Pipeline as needed. One agent may perform multiple roles. Follow current user/tool rules for delegation; never report an independent review that did not happen.
 
-Read only the relevant detailed role before doing or handing off that work: [PA](roles/PA.md), [BE-DEV](roles/BE-DEV.md), [FE-DEV](roles/FE-DEV.md), [DB-DEV](roles/DB-DEV.md), [DESIGNER](roles/DESIGNER.md), [TESTER](roles/TESTER.md), [APPSEC](roles/APPSEC.md), [Pipeline](roles/Pipeline.md). Each defines inputs, ownership, outputs, checks and decision boundaries. For new unit assignments use [unit-template.md](assets/unit-template.md); do not replace existing role/manifest governance merely to match these examples.
+Read only the relevant detailed role before doing or handing off that work: [BA](roles/BA.md), [PA](roles/PA.md), [BE-DEV](roles/BE-DEV.md), [FE-DEV](roles/FE-DEV.md), [DB-DEV](roles/DB-DEV.md), [DESIGNER](roles/DESIGNER.md), [TESTER](roles/TESTER.md), [APPSEC](roles/APPSEC.md), [Pipeline](roles/Pipeline.md). Each defines inputs, ownership, outputs, checks and decision boundaries. For new unit assignments use [unit-template.md](assets/unit-template.md); do not replace existing role/manifest governance merely to match these examples.
 
 Test meaningful behavior: authorization denials, invalid inputs, business invariants, persistence/transactions, migration upgrade paths, cross-domain integration, UI states and actual desktop interactions affected by the change. Use existing commands and relevant fixtures. A browser preview alone is not Electron runtime evidence. Keep dev profiles/test databases separate from installed-user data.
 

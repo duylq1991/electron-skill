@@ -43,6 +43,8 @@ function check() {
       if (rel === '..' || rel.startsWith(`..${path.sep}`) || path.isAbsolute(rel) || !fs.existsSync(resolved)) throw Error(`Broken or external local link: ${file} -> ${link}`);
     }
   }
+  cp.execFileSync(process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3'),
+    ['-B', path.join(ROOT, 'scripts/test_route.py')], { stdio: 'inherit' });
   return { ok: true, name: pkg.name, version, files: files(ROOT).length };
 }
 function targetRoot(options) {

@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.1.0 — 2026-12-22
+
+Bổ sung BA, 7 luồng tiếp nhận, 6 mẫu đặc tả và bộ định tuyến Python có kiểm thử trong skill:check.
+
 ## 3.0.0 — 2026-12-06
 
 Use independent Git source repos for installation and updates; remove ZIP distribution workflow and document clone/pull/push.
