@@ -2,7 +2,7 @@
 name: electron-builder
 description: "Develop or extend Electron business apps using domain boundaries, explicit IPC and preload contracts, domain bridges, role-based delivery, and verifiable implementation units. Use for Electron product ideas, brief or full specs, UI prototypes, inherited apps, governed units, fixes, app setup, architecture, features, refactoring, and private source repository setup. For updater integration, packaging, or GitHub Releases, use electron-release. This skill is distinct from the electron-builder npm package."
 metadata:
-  version: "4.0.0"
+  version: "4.1.0"
 ---
 
 # Electron Builder
@@ -50,6 +50,8 @@ Read only the relevant detailed role before doing or handing off that work: [BA]
 Test meaningful behavior: authorization denials, invalid inputs, business invariants, persistence/transactions, migration upgrade paths, cross-domain integration, UI states and actual desktop interactions affected by the change. Use existing commands and relevant fixtures. A browser preview alone is not Electron runtime evidence. Keep dev profiles/test databases separate from installed-user data.
 
 For a unit manifest, `python scripts/check-units.py MANIFEST.json` checks IDs, dependency cycles and role/file references when provided. It is a structural audit, not business acceptance. See the reference for supported field aliases; do not replace a project's authoritative schema just to use this helper.
+
+For edition isolation, data paths, profile switches, backup or restore, follow [data lifecycle](references/data-lifecycle.md). Include the identity matrix, supported transfers and observed recovery level in the handoff when relevant.
 
 ## Finish and hand off
 

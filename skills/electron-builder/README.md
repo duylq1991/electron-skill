@@ -4,6 +4,8 @@ Skill giúp AI tạo và phát triển ứng dụng Electron: thiết kế kiế
 
 Đây là skill hướng dẫn AI, khác với thư viện npm cùng tên.
 
+Xem [vòng đời dữ liệu](references/data-lifecycle.md) để tách phiên bản, xử lý chuyển hồ sơ giữa tác vụ và kiểm chứng khôi phục.
+
 ## Phân loại tự động
 
 Agent đọc yêu cầu tự nhiên và chuyển dữ kiện thành tham số. Python chọn một trong bảy luồng theo [quy tắc định tuyến](references/intake-and-routing.md). [BA](roles/BA.md) phụ trách phân tích nghiệp vụ.

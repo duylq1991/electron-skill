@@ -45,6 +45,8 @@ Cross-domain flows can use injected ports/handler registries (CRM) or target-own
 
 ## Data and business correctness
 
+See [storage and recovery](data-lifecycle.md) before changing profile ownership, data location or edition transfer.
+
 Use one configured data-path resolver. Persist outside the install directory; separate dev/test/packaged profiles. Schema comes from migrations/schema sources, not from treating an arbitrary runtime database as design authority. Never inspect customer database contents for architecture research when code and docs suffice.
 
 Choose one business owner per aggregate. Specify state transitions, permission/data scope, conflict behavior, idempotency where writes can be repeated, transaction boundaries and audit/redaction requirements. Use parameterized queries. Money needs an explicit currency and rounding policy; do not universally copy the POS whole-VND rule, UUIDs from CRM, or a fixed password work factor.

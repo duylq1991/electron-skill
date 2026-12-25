@@ -1,5 +1,9 @@
 # Changelog
 
+## 4.1.0 — 2026-12-25
+
+Document edition isolation, in-flight profile ownership and verified recovery
+
 ## 4.0.0 — 2026-12-22
 
 Separate implementation and acceptance, seed SQLite fixtures, and add integration, mutation, Electron E2E and evidence audits to generated projects.
