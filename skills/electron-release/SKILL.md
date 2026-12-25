@@ -2,7 +2,7 @@
 name: electron-release
 description: "Prepare and distribute Electron updates using private source, local builds, GitHub Releases, Cloudflare R2/Worker or an existing provider, and versioned artifact folders outside source. Use for updater integration, versioning, code signing, installer verification, manual upload guidance, or authorized draft/publish actions. Do not automatically introduce CI publishing or cross-repo tokens."
 metadata:
-  version: "3.7.0"
+  version: "3.8.0"
 ---
 
 # Electron Release
@@ -33,6 +33,7 @@ Select only the requested procedure:
 - Auto-update behavior or install/retry issues: [updater.md](references/updater.md) and [scheduling](references/update-scheduling.md).
 - Code signing, publisher identity or signature failures: [signing.md](references/signing.md).
 - New version or installer: [package.md](references/package.md).
+- Windows acceptance, cost controls, temporary links or cleanup: [operations.md](references/operations.md).
 - Staging, coordinated promotion or withdrawal: [staging.md](references/staging.md).
 - Upload/draft/publish or release history: [publish.md](references/publish.md).
 

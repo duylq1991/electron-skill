@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.8.0 — 2026-12-25
+
+Add Windows lifecycle, temporary access, cost and cleanup checks
+
 ## 3.7.0 — 2026-12-25
 
 Verify local release sets and review staged promotion or rollback plans without publishing

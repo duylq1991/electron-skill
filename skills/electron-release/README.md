@@ -56,4 +56,8 @@ npm run skill:install -- --target codex --apply
 
 Để tùy chỉnh, sửa [SKILL.md](SKILL.md), tài liệu trong `references/` hoặc mẫu trong `assets/`, rồi kiểm tra và cài lại. Xem [hướng dẫn bảo trì](references/maintenance.md) để quản lý version của skill.
 
-Với Cloudflare: upload bộ cài và blockmap nếu cần vào `releases/<version>/`, kiểm tra tải được, rồi ghi đè `latest.yml` ở gốc bucket sau cùng để công bố bản cập nhật. Xem [quy trình Cloudflare](references/cloudflare.md).
+Với Cloudflare ở chế độ đơn giản, upload bộ cài và blockmap nếu cần vào `releases/<version>/`, kiểm tra tải được, rồi ghi đè `latest.yml` ở gốc bucket sau cùng để công bố bản cập nhật. Xem [quy trình Cloudflare](references/cloudflare.md).
+
+## Phát hành nhiều phiên bản
+
+Xem [ma trận phân phối](references/distribution.md), [lịch kiểm tra](references/update-scheduling.md), [duyệt và khôi phục](references/staging.md), [kiểm thử Windows và link tạm](references/operations.md). Các công cụ kiểm tra cục bộ không ghi lên máy chủ.
