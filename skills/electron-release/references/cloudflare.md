@@ -1,10 +1,10 @@
-# Paid software: Cloudflare R2 and Worker
+# Paid default: Cloudflare R2 and Worker
 
-Use this route for paid software. This records the D3 PMS workflow discussed on 2026-12-06; discover each project's bucket, Worker URL and routing rather than copying that app's names. Keep source private, build locally with publishing disabled, and retain versioned artifacts outside source. Manual upload is the default; packaging alone does not authorize upload or publication.
+Use this route when the project selects Cloudflare for any edition. This records the D3 PMS workflow discussed on 2026-12-06; discover each project's bucket, Worker URL and routing rather than copying that app's names. Keep source private, build locally with publishing disabled, and retain versioned artifacts outside source. Manual upload is the default; packaging alone does not authorize upload or publication.
 
 ## Destination and updater
 
-Persist `distribution=paid`, `provider=cloudflare`, `feedUrl`, `bucket`, artifact root and target in the release map. No GitHub `releaseRepo` is required. Configure electron-builder's `generic` publish provider with the Worker feed URL so packaged `resources/app-update.yml` points there. Reuse the existing channel and publisher identity. The demonstrated Worker uses the latest channel and disables multipart range requests; verify the actual Worker and installed updater before adopting those settings.
+Persist the actual distribution, `provider=cloudflare`, `feedUrl`, `bucket`, artifact root and target in the release map. No GitHub `releaseRepo` is required. Configure electron-builder's `generic` publish provider with the Worker feed URL so packaged `resources/app-update.yml` points there. Reuse the existing channel and publisher identity. The demonstrated Worker uses the latest channel and disables multipart range requests; verify the actual Worker and installed updater before adopting those settings.
 
 For Windows NSIS, the demonstrated bucket layout is:
 

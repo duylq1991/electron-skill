@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.4.0 — 2026-12-25
+
+Separate edition, access and provider selection while preserving defaults
+
 ## 3.3.1 — 2026-12-07
 
 Remove automatic certificate creation fallback; require an official identity for signed releases

@@ -1,8 +1,8 @@
 # Release destination and publication
 
-Route free software to GitHub Releases (below); route paid software to [Cloudflare R2/Worker](cloudflare.md). Determine this from project/user context before destination setup. The GitHub-specific commands, tags, drafts and Latest rules below apply only to the free route.
+Resolve the [distribution matrix](distribution.md) first. Use this procedure for GitHub and [cloudflare.md](cloudflare.md) for Cloudflare. For an existing custom host use its verified upload, activation and recovery procedures.
 
-## Destination setup
+## GitHub destination setup
 
 Discover owner and repo names from project config/remotes/user context. If source is private and no release destination exists, create a separate **public** repo only within the requested setup scope. Check name collisions first, preserve existing projects, and verify visibility afterward. A README-only public repo is sufficient; no source-copying workflow is needed. Source repo setup normally belongs to `electron-builder`, but verify its privacy before release.
 

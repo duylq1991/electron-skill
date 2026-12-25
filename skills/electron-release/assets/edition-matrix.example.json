@@ -1,0 +1,32 @@
+{
+  "targets": [
+    {
+      "edition": "free",
+      "channel": "stable",
+      "target": "win-x64-nsis",
+      "distribution": "free",
+      "provider": "cloudflare",
+      "downloadAccess": "public",
+      "updateAccess": "public",
+      "license": "none",
+      "appId": "org.example.client.free",
+      "profile": "client-free",
+      "feedUrl": "https://updates.example.invalid/free/stable/win32/x64/",
+      "updateStrategy": "differential"
+    },
+    {
+      "edition": "pro",
+      "channel": "stable",
+      "target": "win-x64-nsis",
+      "distribution": "paid",
+      "provider": "cloudflare",
+      "downloadAccess": "signed-url",
+      "updateAccess": "public",
+      "license": "none",
+      "appId": "org.example.client.pro",
+      "profile": "client-pro",
+      "feedUrl": "https://updates.example.invalid/pro/stable/win32/x64/",
+      "updateStrategy": "differential"
+    }
+  ]
+}

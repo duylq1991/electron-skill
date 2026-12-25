@@ -2,7 +2,7 @@
 
 ## Set up the actual project
 
-Identify the packaging engine and target before choosing the updater. For Windows NSIS use `electron-updater`: free software uses the GitHub provider pointing to the **public release repo**; paid software uses a `generic` provider pointing to the Cloudflare Worker feed, following [cloudflare.md](cloudflare.md). Keep source private. Reuse/update actual installed versions; do not assume a latest major is drop-in compatible. Preserve `app-update.yml` generation through builder config instead of scattering hand-built feed URLs.
+Identify the packaging engine and target before choosing the updater. For Windows NSIS use `electron-updater`: use the configured GitHub release repo or the configured `generic` feed, following [cloudflare.md](cloudflare.md). Keep source private. Reuse/update actual installed versions; do not assume a latest major is drop-in compatible. Preserve `app-update.yml` generation through builder config instead of scattering hand-built feed URLs.
 
 Separate main updater state, narrow preload commands/events, and renderer presentation. Reuse the app's IPC contracts/result envelope. A typical state machine is idle → checking → downloading → ready → installing, with current/error/dev branches. Block overlapping checks/downloads/install clicks, handle sync rejections and updater `error` events, allow retries and clear stale state appropriately. Startup state must be queryable if events fire before renderer subscriptions.
 
