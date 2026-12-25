@@ -1,8 +1,10 @@
 # Release destination and publication
 
-Route free software to GitHub Releases (below); route paid software to [Cloudflare R2/Worker](cloudflare.md). Determine this from project/user context before destination setup. The GitHub-specific commands, tags, drafts and Latest rules below apply only to the free route.
+Resolve the [distribution matrix](distribution.md) first. Use this procedure for GitHub and [cloudflare.md](cloudflare.md) for Cloudflare. For an existing custom host use its verified upload, activation and recovery procedures.
 
-## Destination setup
+For coordinated releases or a private candidate see [staging](staging.md).
+
+## GitHub destination setup
 
 Discover owner and repo names from project config/remotes/user context. If source is private and no release destination exists, create a separate **public** repo only within the requested setup scope. Check name collisions first, preserve existing projects, and verify visibility afterward. A README-only public repo is sufficient; no source-copying workflow is needed. Source repo setup normally belongs to `electron-builder`, but verify its privacy before release.
 
@@ -14,7 +16,7 @@ Prepare and verify local assets before instructing the user:
 1. Open the **public destination** → Releases → Draft a new release.
 2. Choose/create the agreed tag (`v1.0.3` or `1.0.3`) on its README branch. This tag refers to public repo content, not the source commit. Record source provenance separately.
 3. Enter the chosen title and accurate release notes.
-4. Attach all three verified Windows files in **Attach binaries**, not the release-notes editor. The installer may be rejected as an inline text attachment even though it is valid as a release asset.
+4. Attach the complete verified Windows set for the chosen strategy in **Attach binaries**, not the release-notes editor. The installer may be rejected as an inline text attachment even though it is valid as a release asset.
 5. Wait for all uploads, verify filenames, mark the intended stable release Latest, do not mark it prerelease, then Publish.
 
 There are no subfolders within Releases assets. Do not upload only a ZIP of the bundle, or commit `.exe`/metadata to the public repo's Code tab instead. Keep the workflow's user-facing instructions short and sequential for learning.
@@ -25,7 +27,7 @@ If the user asks why extra Source code ZIP/TAR.GZ entries appear, explain that G
 
 Use an available GitHub connector/CLI with the user's authenticated account and correct destination. Do not ask for or reveal tokens in chat. No cross-repo automation token is necessary for authorized local CLI actions. Prefer a reviewable draft if requested. A request to prepare files alone is not upload authorization; a request to upload draft is not permission to publish/move Latest. Honor explicit publish authorization without inventing another approval step.
 
-Example argument structure, adapted to actual paths/tag/title:
+Differential example (omit BLOCKMAP for verified full-installer releases), adapted to actual paths/tag/title:
 
 ```text
 gh release create TAG EXE BLOCKMAP LATEST_YML --repo OWNER/PUBLIC_REPO --draft --title TITLE --notes-file NOTES_FILE

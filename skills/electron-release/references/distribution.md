@@ -1,0 +1,9 @@
+# Resolve delivery per build
+
+1. Inspect the packaged updater configuration, existing releases and project map. Keep single-product maps valid. For multiple builds, expand one row per edition, channel, platform and architecture. Record any mismatch before choosing a route.
+2. Keep price, provider, first-download access, in-app update access and entitlement checks independent. For a new project suggest GitHub for free and Cloudflare for paid. An internal free build can require authentication. A paid build can use a public update feed. Do not create a public repo or change access based on price alone.
+3. Give co-installed rows distinct app IDs, executable names, shortcuts, uninstall entries, profiles, update caches and feed paths. Keep each identity stable across upgrades. Store outputs below a sibling root by version/edition/channel/target. Preserve legacy layout for one target. Verify actual ASAR identity and packaged feed against the expected row.
+4. For GitHub, isolate destinations when feeds or asset names collide. For a Worker or existing custom host, test actual manifest, installer, redirect and Range access independently. A public binary stays accessible even with a protected landing page. Do not claim protected distribution under that combination.
+5. Test a wrong edition, wrong channel, wrong architecture and stale release. Each must fail before installation. Confirm that a limited build cannot silently select stable by environment override. Use the installed client's provider for any transition.
+
+[Example matrix](../assets/edition-matrix.example.json) shows two stable builds sharing a provider. Add isolated limited rows only when needed. Adapt the project's build configuration per row. The single-build package helper does not iterate this matrix. Never store credentials, customer links or signing keys in a release map.

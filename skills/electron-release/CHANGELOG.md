@@ -1,5 +1,25 @@
 # Changelog
 
+## 3.8.0 — 2026-12-25
+
+Add Windows lifecycle, temporary access, cost and cleanup checks
+
+## 3.7.0 — 2026-12-25
+
+Verify local release sets and review staged promotion or rollback plans without publishing
+
+## 3.6.0 — 2026-12-25
+
+Document persistent low-request checks, revalidation and explicit handoff
+
+## 3.5.0 — 2026-12-25
+
+Verify explicit full-installer bundles and keep strict differential checks by default
+
+## 3.4.0 — 2026-12-25
+
+Separate edition, access and provider selection while preserving defaults
+
 ## 3.3.1 — 2026-12-07
 
 Remove automatic certificate creation fallback; require an official identity for signed releases

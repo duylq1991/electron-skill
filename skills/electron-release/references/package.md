@@ -31,8 +31,20 @@ The `.exe` is a full installer for first install and updates; `.blockmap` helps 
 
 ## Verify before handing off
 
-Run the bundled verifier for the Windows three-file model. Match manifest version, each referenced filename, actual SHA-512 and size, and readable blockmap. Reject missing/extra stale files in the release directory. Separately inspect packaged contents and signing when applicable. Verify the built feed points to the intended GitHub repo or Cloudflare Worker feed and contains no embedded infrastructure credential. Use Git tracked-file checks to establish installers are absent from private source history; do not claim `.gitignore` retroactively removes existing tracked files.
+Run the bundled verifier for the selected Windows strategy. Match manifest version, each referenced filename, actual SHA-512 and size, and, where required, readable blockmap. Reject missing/extra stale files in the release directory. Separately inspect packaged contents and signing when applicable. Verify the built feed points to the intended GitHub repo or Cloudflare Worker feed and contains no embedded infrastructure credential. Use Git tracked-file checks to establish installers are absent from private source history; do not claim `.gitignore` retroactively removes existing tracked files.
 
 Run appropriate desktop smoke/upgrade tests on disposable profiles. Do not install an older candidate over the user's current app without an intentional test plan. A successful compiler/packager does not establish IPC/preload/native module or migration correctness.
 
 Hand back exact absolute folder and file links, version/tag/title/notes, test outcomes, checksum results, source commit status, signing mode and remaining runtime acceptance. Keep one version folder per published candidate, with build provenance in project evidence rather than contaminating the three-file upload folder. Manual upload remains the next step unless explicitly delegated.
+
+## Selecting a Windows strategy
+
+Keep `differential` by default, including old projects with no strategy field. A missing blockmap fails verification. Never infer the strategy from leftover files. For explicit `full-installer`, verify that all supported installed clients fetch a complete installer without a blockmap, including clients that predate the new build. Test this through the actual feed. If the installed client still needs a blockmap, ship one for the transition.
+
+For a compatible electron-updater client inspect its installed version and full-download setting (e.g. `disableDifferentialDownload`). Configure the packager to produce a matching manifest without differential metadata. A larger download can cost more bandwidth. Keep the original signed installer bytes. The package helper accepts `"updateStrategy": "full-installer"` with `"fullDownloadVerified": true` in the single-build map after verification. The flag records an operator decision, not runtime evidence.
+
+```sh
+node scripts/verify-release.cjs --project SOURCE_ROOT --artifacts VERSION_FOLDER --tag v1.0.3 --strategy full-installer
+``
+
+The two-file check requires exactly one local installer and latest.yml. Unknown strategies, extra files, blockMapSize, version mismatches and hash failures stop verification. Run the verifier only with trusted project dependencies. It performs no network or upload step.
