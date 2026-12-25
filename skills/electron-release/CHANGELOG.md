@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.6.0 — 2026-12-25
+
+Document persistent low-request checks, revalidation and explicit handoff
+
 ## 3.5.0 — 2026-12-25
 
 Verify explicit full-installer bundles and keep strict differential checks by default

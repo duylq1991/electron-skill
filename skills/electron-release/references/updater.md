@@ -6,7 +6,7 @@ Identify the packaging engine and target before choosing the updater. For Window
 
 Separate main updater state, narrow preload commands/events, and renderer presentation. Reuse the app's IPC contracts/result envelope. A typical state machine is idle → checking → downloading → ready → installing, with current/error/dev branches. Block overlapping checks/downloads/install clicks, handle sync rejections and updater `error` events, allow retries and clear stale state appropriately. Startup state must be queryable if events fire before renderer subscriptions.
 
-Default behavior from this user's approved model:
+Keep the following defaults unless the project selects another policy. See [scheduling and safe handoff](update-scheduling.md) for persisted intervals, backoff, consent and withdrawal.
 - Check when the packaged app starts and every 30 minutes while running, plus a manual button for immediate testing.
 - Download in the background; show progress and a persistent, visible banner when ready.
 - Optional OS notification when ready; handle unsupported/failed/suppressed notifications and keep an in-app fallback. Clicking a notification opens the app, never installs without intent. Check Windows app identity/shortcuts or macOS signing requirements against current official docs.
@@ -29,7 +29,7 @@ Acceptance includes:
 1. A genuine installed old version with a recognizable persisted record.
 2. Unpublished candidates not offered; GitHub stable Latest or the published Cloudflare root manifest discoverable through the intended client access path.
 3. Automatic check observed without pressing Check (restart the old app after publishing or wait the configured interval).
-4. Visible progress/ready banner; OS notification where supported and permitted.
+4. For manual download, verify no binary request before permission. Visible progress/ready banner; OS notification where supported and permitted.
 5. Explicit restart, installer completion without blocked quit, expected relaunch version and unchanged data.
 6. Current-version/no-update, offline/retry and repeat-click behavior.
 

@@ -1,0 +1,16 @@
+{
+  "intervalHours": 12,
+  "persistSchedule": true,
+  "startupJitterSeconds": [
+    15,
+    75
+  ],
+  "manualCooldownSeconds": 60,
+  "retryHours": [
+    12,
+    24,
+    48
+  ],
+  "download": "manual",
+  "install": "explicit"
+}
