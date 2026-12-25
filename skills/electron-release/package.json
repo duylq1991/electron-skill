@@ -4,6 +4,7 @@
   "private": true,
   "description": "Independent portable Electron local release skill",
   "scripts": {
+    "skill:test": "node scripts/test-release.cjs",
     "skill:check": "node tools/skill.cjs check",
     "skill:status": "node tools/skill.cjs status",
     "skill:install": "node tools/skill.cjs install",

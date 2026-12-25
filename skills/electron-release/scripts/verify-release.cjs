@@ -84,7 +84,9 @@ async function verify(options) {
   if (metadata.sha512 !== undefined && metadata.sha512 !== actualHash) throw new Error('Legacy SHA-512 differs from installer checksum.');
   const hashes = { [name]: actualHash, 'latest.yml': crypto.createHash('sha512').update(raw).digest('base64') };
   if (differential) {
-    const compressed = fs.readFileSync(path.join(directory, `${name}.blockmap`));
+    const blockmapFile = path.join(directory, name + '.blockmap');
+    if (fs.statSync(blockmapFile).size > 32 * 1024 * 1024) throw Error('Oversized blockmap.');
+    const compressed = fs.readFileSync(blockmapFile);
     hashes[`${name}.blockmap`] = crypto.createHash('sha512').update(compressed).digest('base64');
     const blockmap = JSON.parse(zlib.gunzipSync(compressed, { maxOutputLength: 32 * 1024 * 1024 }).toString('utf8'));
     if (!blockmap || !Array.isArray(blockmap.files) || blockmap.files.length === 0) throw new Error('Blockmap contains no files.');
