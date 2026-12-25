@@ -2,6 +2,8 @@
 
 Resolve the [distribution matrix](distribution.md) first. Use this procedure for GitHub and [cloudflare.md](cloudflare.md) for Cloudflare. For an existing custom host use its verified upload, activation and recovery procedures.
 
+For coordinated releases or a private candidate see [staging](staging.md).
+
 ## GitHub destination setup
 
 Discover owner and repo names from project config/remotes/user context. If source is private and no release destination exists, create a separate **public** repo only within the requested setup scope. Check name collisions first, preserve existing projects, and verify visibility afterward. A README-only public repo is sufficient; no source-copying workflow is needed. Source repo setup normally belongs to `electron-builder`, but verify its privacy before release.

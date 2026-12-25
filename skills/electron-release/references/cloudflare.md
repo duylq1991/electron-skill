@@ -21,7 +21,9 @@ The installed app reads `/latest.yml` through the Worker. In this layout the Wor
 
 Keep R2/Cloudflare administrative credentials out of the app, config, release bundle and logs. A Worker URL alone is not license enforcement. Preserve any existing license/authentication contract; if protected downloads are required, verify manifest, binary and range requests all support it without embedding infrastructure secrets.
 
-## Each release
+## Simple release
+
+For grouped releases follow [staging and rollback](staging.md) instead of replacing individual root manifests.
 
 1. Verify the matching local installer, blockmap when required and generated manifest, signatures and packaged feed.
 2. Upload `.exe` and, for differential builds, `.exe.blockmap` to `releases/<new-version>/`. Keep previously released version folders unchanged.

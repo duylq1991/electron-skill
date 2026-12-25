@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.7.0 — 2026-12-25
+
+Verify local release sets and review staged promotion or rollback plans without publishing
+
 ## 3.6.0 — 2026-12-25
 
 Document persistent low-request checks, revalidation and explicit handoff

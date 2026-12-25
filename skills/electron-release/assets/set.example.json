@@ -1,0 +1,21 @@
+{
+  "project": "../client",
+  "sourceCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "tag": "v1.2.1",
+  "channel": "stable",
+  "target": "win-x64-nsis",
+  "editions": [
+    {
+      "edition": "free",
+      "artifacts": "../releases/1.2.1/free",
+      "installer": "Client-free-1.2.1-x64.exe",
+      "strategy": "full-installer"
+    },
+    {
+      "edition": "pro",
+      "artifacts": "../releases/1.2.1/pro",
+      "installer": "Client-pro-1.2.1-x64.exe",
+      "strategy": "full-installer"
+    }
+  ]
+}

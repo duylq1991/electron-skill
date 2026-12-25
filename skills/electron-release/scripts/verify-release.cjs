@@ -56,7 +56,8 @@ async function verify(options) {
   const metadataPath = path.join(directory, 'latest.yml');
   const manifestStat = fs.lstatSync(metadataPath);
   if (!manifestStat.isFile() || manifestStat.size > 1024 * 1024) throw Error('Unsafe or oversized manifest.');
-  const metadata = parse(fs.readFileSync(metadataPath, 'utf8'));
+  const raw = fs.readFileSync(metadataPath);
+  const metadata = parse(raw.toString('utf8'));
   if (!metadata || typeof metadata !== 'object' || metadata.version !== version) throw new Error('latest.yml version does not match package.json.');
   if (!Array.isArray(metadata.files) || metadata.files.length !== 1) throw new Error('This verifier expects one Windows NSIS installer in metadata.files. Use a target-specific verifier for multi-platform/arch bundles.');
   const entry = metadata.files[0];
@@ -81,8 +82,10 @@ async function verify(options) {
   if (actualHash !== entry.sha512) throw new Error('Installer SHA-512 does not match metadata.');
   if (metadata.path !== undefined && metadata.path !== name) throw new Error('Legacy path does not match metadata.files URL.');
   if (metadata.sha512 !== undefined && metadata.sha512 !== actualHash) throw new Error('Legacy SHA-512 differs from installer checksum.');
+  const hashes = { [name]: actualHash, 'latest.yml': crypto.createHash('sha512').update(raw).digest('base64') };
   if (differential) {
     const compressed = fs.readFileSync(path.join(directory, `${name}.blockmap`));
+    hashes[`${name}.blockmap`] = crypto.createHash('sha512').update(compressed).digest('base64');
     const blockmap = JSON.parse(zlib.gunzipSync(compressed, { maxOutputLength: 32 * 1024 * 1024 }).toString('utf8'));
     if (!blockmap || !Array.isArray(blockmap.files) || blockmap.files.length === 0) throw new Error('Blockmap contains no files.');
     for (const file of blockmap.files) {
@@ -91,12 +94,12 @@ async function verify(options) {
       }
     }
   }
-  return { ok: true, strategy, installer: name, sha512: actualHash, manifestSha512: await digest(metadataPath), target: 'win-x64-nsis', version, tag: options.tag, project, directory,
+  return { ok: true, strategy, installer: name, sha512: actualHash, hashes, manifestSha512: hashes['latest.yml'], target: 'win-x64-nsis', version, tag: options.tag, project, directory,
     assets: expectedNames.map(file => ({ name: file, bytes: fs.statSync(path.join(directory, file)).size })),
     checks: ['version and tag', 'exact asset set', 'installer size and SHA-512', ...(differential ? ['readable blockmap'] : [])],
     notVerified: ['code signing', ...(differential ? ['blockmap chunk-to-installer equivalence'] : ['installed client supports full download']), 'installed Electron runtime', 'public release state', 'actual old-to-new update'] };
 }
-module.exports = { verify, parseArgs };
+module.exports = { verify, parseArgs, dependencies };
 if (require.main === module) {
   Promise.resolve().then(() => verify(parseArgs(process.argv.slice(2))))
     .then(report => console.log(JSON.stringify(report, null, 2)))

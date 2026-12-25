@@ -1,0 +1,15 @@
+{
+  "action": "promote",
+  "destination": "example-prod",
+  "expectedRevision": "revision-101",
+  "current": "1.2.0",
+  "previousDigest": null,
+  "channel": "stable",
+  "editions": [
+    "free",
+    "pro"
+  ],
+  "set": "set.example.json",
+  "receiptDigest": "REPLACE_WITH_VERIFIED_RECEIPT_DIGEST",
+  "sourceCommit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}
