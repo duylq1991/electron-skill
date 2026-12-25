@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.5.0 — 2026-12-25
+
+Verify explicit full-installer bundles and keep strict differential checks by default
+
 ## 3.4.0 — 2026-12-25
 
 Separate edition, access and provider selection while preserving defaults

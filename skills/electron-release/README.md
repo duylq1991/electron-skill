@@ -40,7 +40,7 @@ Với Claude Code hoặc Antigravity, dùng `/electron-release` kèm yêu cầu.
 
 Quy trình phát hành: kiểm tra dự án → tăng version → build local → kiểm tra file → upload lên GitHub Releases hoặc Cloudflare theo cấu hình → thử cập nhật từ bản đã cài.
 
-Với Windows NSIS, bộ phát hành gồm file cài `.exe`, file `.exe.blockmap` và `latest.yml` cùng phiên bản. Cần thử cập nhật trên app thật để kiểm tra ứng dụng mở được và dữ liệu được giữ lại.
+Với Windows NSIS mặc định, bộ phát hành gồm file cài `.exe`, file `.exe.blockmap` và `latest.yml` cùng phiên bản. Khi đã kiểm chứng chế độ full-installer, dùng đúng hai tệp EXE và latest.yml. Cần thử cập nhật trên app thật để kiểm tra ứng dụng mở được và dữ liệu được giữ lại.
 
 Tài liệu chi tiết: [cập nhật tự động](references/updater.md) · [đóng gói](references/package.md) · [ký số](references/signing.md) · [phát hành](references/publish.md).
 
@@ -56,4 +56,4 @@ npm run skill:install -- --target codex --apply
 
 Để tùy chỉnh, sửa [SKILL.md](SKILL.md), tài liệu trong `references/` hoặc mẫu trong `assets/`, rồi kiểm tra và cài lại. Xem [hướng dẫn bảo trì](references/maintenance.md) để quản lý version của skill.
 
-Với Cloudflare: upload `.exe` và `.blockmap` vào `releases/<version>/`, kiểm tra tải được, rồi ghi đè `latest.yml` ở gốc bucket sau cùng để công bố bản cập nhật. Xem [quy trình Cloudflare](references/cloudflare.md).
+Với Cloudflare: upload bộ cài và blockmap nếu cần vào `releases/<version>/`, kiểm tra tải được, rồi ghi đè `latest.yml` ở gốc bucket sau cùng để công bố bản cập nhật. Xem [quy trình Cloudflare](references/cloudflare.md).

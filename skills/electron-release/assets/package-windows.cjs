@@ -6,6 +6,11 @@ const root = path.resolve(__dirname, '..'); // intended location after copying: 
 const pkg = require(path.join(root, 'package.json'));
 const config = require(path.join(root, 'electron-release.json'));
 if (JSON.stringify(config).includes('YOUR_')) throw new Error('Resolve release-map example fields before packaging.');
+const strategy = config.updateStrategy ?? 'differential';
+if (!['differential', 'full-installer'].includes(strategy)) throw Error('Unsupported update strategy.');
+if (strategy === 'full-installer' && config.fullDownloadVerified !== true) {
+  throw Error('Verify full download on the installed client before choosing this strategy.');
+}
 const destinationRoot = path.resolve(root, config.artifactsRoot);
 const relative = path.relative(root, destinationRoot);
 if (relative === '' || (!relative.startsWith(`..${path.sep}`) && relative !== '..' && !path.isAbsolute(relative))) throw new Error('Artifact output must be outside source.');
@@ -21,10 +26,11 @@ if (!Array.isArray(metadata.files) || metadata.files.length !== 1) throw new Err
 const name = metadata.files[0].url;
 if (typeof name !== 'string' || /[\\/:%?#]/.test(name) || !name.endsWith('.exe')) throw new Error('Unexpected installer filename.');
 const stage = path.join(work, 'verified-assets'); fs.mkdirSync(stage);
-const names = [name, `${name}.blockmap`, 'latest.yml'];
+const names = strategy === 'differential' ? [name, `${name}.blockmap`, 'latest.yml'] : [name, 'latest.yml'];
 for (const filename of names) fs.copyFileSync(path.join(work, filename), path.join(stage, filename));
-const verifier = spawnSync(process.execPath, [path.join(__dirname, 'verify-release.cjs'), '--project', root, '--artifacts', stage, '--tag', `${config.tagPrefix ?? 'v'}${pkg.version}`], { stdio: 'inherit' });
+const verifier = spawnSync(process.execPath, [path.join(__dirname, 'verify-release.cjs'), '--strategy', strategy, '--project', root, '--artifacts', stage, '--tag', `${config.tagPrefix ?? 'v'}${pkg.version}`], { stdio: 'inherit' });
 if (verifier.status !== 0) process.exit(verifier.status || 1);
-fs.mkdirSync(destination, { recursive: true });
-for (const filename of names) fs.copyFileSync(path.join(stage, filename), path.join(destination, filename));
+fs.mkdirSync(destinationRoot, { recursive: true });
+fs.mkdirSync(destination);
+for (const filename of names) fs.copyFileSync(path.join(stage, filename), path.join(destination, filename), fs.constants.COPYFILE_EXCL);
 console.log(`Verified local release: ${destination}. Upload manually; nothing was published.`);

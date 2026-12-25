@@ -23,8 +23,8 @@ Keep R2/Cloudflare administrative credentials out of the app, config, release bu
 
 ## Each release
 
-1. Verify the matching local installer, blockmap and generated manifest, signatures and packaged feed.
-2. Upload `.exe` and `.exe.blockmap` to `releases/<new-version>/`. Keep previously released version folders unchanged.
+1. Verify the matching local installer, blockmap when required and generated manifest, signatures and packaged feed.
+2. Upload `.exe` and, for differential builds, `.exe.blockmap` to `releases/<new-version>/`. Keep previously released version folders unchanged.
 3. Verify stored binaries and the Worker download routes for that candidate without changing the live root manifest. If routing depends on the live manifest, use the project's staging/preview route; report any verification that cannot be done before promotion.
 4. Only within authorized publication scope, replace root `latest.yml` with the verified new manifest **last**. This is publication: clients can now discover the version. Repeat this layout and order on every release.
 5. Read the live manifest back, verify its version and actual download URLs, size/hash and range behavior. Test an installed old app through download, explicit restart, relaunch and data preservation. Retain old binary versions and publication evidence.

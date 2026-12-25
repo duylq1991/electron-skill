@@ -35,7 +35,7 @@ Example app scripts:
 
 The angle-bracket values are explanatory examples, never executable commands to copy verbatim. Resolve version/artifact paths through existing config for recurring releases instead of hardcoding 1.0.3. `release:verify` checks local integrity; it does not publish or install.
 
-The optional [package helper](../assets/package-windows.cjs) runs electron-builder with `--publish never`, keeps intermediate files in a task-owned temp directory, stages the three NSIS assets, calls the reviewed verifier, then copies them to a new version folder. Copy it and [verify-release.cjs](../scripts/verify-release.cjs) into the app only within an integration task. The helper requires an existing compatible electron-builder configuration; it does not choose signing mode or infer architecture for all platforms.
+The optional [package helper](../assets/package-windows.cjs) runs electron-builder with `--publish never`, keeps intermediate files in a task-owned temp directory, stages the [selected NSIS assets](package.md), calls the reviewed verifier, then copies them to a new version folder. Copy it and [verify-release.cjs](../scripts/verify-release.cjs) into the app only within an integration task. The helper requires an existing compatible electron-builder configuration; it does not choose signing mode or infer architecture for all platforms.
 
 Start from [release map example](../assets/electron-release.example.json) and [builder example](../assets/electron-builder.windows.example.json), replacing example ownership/identity before use. Never overwrite a working project config wholesale with examples. Do not run builder's default publishing simply because it sees GitHub environment variables.
 
